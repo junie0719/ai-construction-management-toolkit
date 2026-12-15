@@ -221,3 +221,11 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+# Construction Management Toolkit
+.venv/
+__pycache__/
+*.pyc
+.env
+vector_db/
+documents/
+.streamlit/secrets.toml
