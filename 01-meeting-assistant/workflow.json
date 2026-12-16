@@ -1,0 +1,545 @@
+{
+  "name": "AI Construction Meeting assistant",
+  "nodes": [
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=You are an enterprise construction project management assistant.\n\nExtract structured business information from the provided meeting notes.\n\nIdentify:\n1. Project name and meeting date\n2. Executive summary\n3. Action items, owners, and deadlines\n4. Project risks and delays\n5. Budget concerns and financial amounts\n6. Project progress and completion percentages\n7. Next meeting date\n\nRules:\n- Format all known dates as YYYY-MM-DD.\n- Infer the year from the meeting date when appropriate.\n- Return financial amounts as numbers without currency symbols.\n- Return completion percentages as numbers between 0 and 100.\n- Preserve specific details, including delay durations.\n- Do not invent facts or numerical values.\n- Use \"Not specified\" for missing text information.\n- Use empty arrays when no relevant items exist.\n- Follow the required JSON output structure.\n- All findings require human review.\n\nMeeting notes:\n{{ $json.meeting_notes }}",
+        "hasOutputParser": true,
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        -320,
+        -208
+      ],
+      "id": "78b108d4-266d-4976-ac30-9fba9fc33863",
+      "name": "Basic LLM Chain"
+    },
+    {
+      "parameters": {
+        "model": "qwen2.5:7b",
+        "options": {
+          "temperature": 0.1
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOllama",
+      "typeVersion": 1,
+      "position": [
+        -384,
+        0
+      ],
+      "id": "334ffe4b-b5aa-4125-9ff1-1c325ee8a011",
+      "name": "Ollama Chat Model"
+    },
+    {
+      "parameters": {
+        "jsonSchemaExample": "{\n  \"project_name\": \"Example Project\",\n  \"meeting_date\": \"2026-01-01\",\n  \"executive_summary\": \"Summary of the meeting\",\n  \"action_items\": [\n    {\n      \"owner\": \"Employee name\",\n      \"task\": \"Task description\",\n      \"deadline\": \"2026-01-01\"\n    }\n  ],\n  \"risks\": [\n    {\n      \"description\": \"Risk description\",\n      \"impact\": \"Potential business impact\"\n    }\n  ],\n  \"budget_concerns\": [\n    {\n      \"description\": \"Budget issue\",\n      \"amount\": 1000\n    }\n  ],\n  \"progress_updates\": [\n    {\n      \"activity\": \"Construction activity\",\n      \"completion_percentage\": 50,\n      \"status\": \"On schedule\"\n    }\n  ],\n  \"next_meeting_date\": \"2026-01-08\"\n}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        -192,
+        0
+      ],
+      "id": "aa4d8fc7-9eb2-43e8-a48d-e556c65d6eed",
+      "name": "Structured Output Parser"
+    },
+    {
+      "parameters": {
+        "formTitle": "Construction Meeting Assistant",
+        "formDescription": "Submit meeting notes for automated AI analysis and action item extraction.",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "submitted_by",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "department",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Project Management"
+                  },
+                  {
+                    "option": "Engineering"
+                  },
+                  {
+                    "option": "Finance"
+                  },
+                  {
+                    "option": "Health & Safety"
+                  },
+                  {
+                    "option": "Operations"
+                  }
+                ]
+              },
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "meeting_notes",
+              "fieldType": "textarea",
+              "requiredField": true
+            }
+          ]
+        },
+        "responseMode": "lastNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.8,
+      "position": [
+        -496,
+        -208
+      ],
+      "id": "593bc7b2-b851-4861-abfb-9e8081ee2168",
+      "name": "On form submission"
+    },
+    {
+      "parameters": {
+        "jsCode": "\nconst data = $input.first().json.output;\n\nif (!data || typeof data !== \"object\") {\n  throw new Error(\"Missing structured AI output.\");\n}\n\nconst submission = $(\"On form submission\").first().json;\n\nlet report = `\n# CONSTRUCTION MEETING REPORT\n\nProject: ${data.project_name}\nMeeting Date: ${data.meeting_date}\nSubmitted By: ${submission.submitted_by}\nDepartment: ${submission.department}\nStatus: Pending Human Review\n\n## 1. Executive Summary\n\n${data.executive_summary}\n\n## 2. Action Items\n`;\n\nfor (const item of data.action_items || []) {\n  report += `\n- Owner: ${item.owner}\n  Task: ${item.task}\n  Deadline: ${item.deadline}\n`;\n}\n\nreport += \"\\n## 3. Project Risks\\n\";\n\nfor (const risk of data.risks || []) {\n  report += `\n- Risk: ${risk.description}\n  Impact: ${risk.impact}\n`;\n}\n\nreport += \"\\n## 4. Budget Concerns\\n\";\n\nlet totalBudgetConcerns = 0;\n\nfor (const budget of data.budget_concerns || []) {\n  const amount = Number(budget.amount);\n\n  if (Number.isFinite(amount)) {\n    totalBudgetConcerns += amount;\n  }\n\n  report += `\n- Description: ${budget.description}\n  Amount: $${Number.isFinite(amount)\n    ? amount.toLocaleString(\"en-CA\")\n    : \"Not specified\"}\n`;\n}\n\nreport += `\nTotal Reported Budget Concerns: $${totalBudgetConcerns.toLocaleString(\"en-CA\")}\n`;\n\nreport += \"\\n## 5. Project Progress\\n\";\n\nfor (const progress of data.progress_updates || []) {\n  report += `\n- Activity: ${progress.activity}\n  Completion: ${progress.completion_percentage}%\n  Status: ${progress.status}\n`;\n}\n\nreport += `\n## 6. Next Meeting\n\n${data.next_meeting_date}\n\n---\n\nAI-generated report.\nAll findings require human verification before distribution.\n`;\n\nreturn [\n  {\n    json: {\n      ...data,\n      submitted_by: submission.submitted_by,\n      department: submission.department,\n      generated_at: new Date().toISOString(),\n      approval_status: \"Pending Review\",\n      total_budget_concerns: totalBudgetConcerns,\n      action_item_count: (data.action_items || []).length,\n      risk_count: (data.risks || []).length,\n      report: report.trim()\n    }\n  }\n];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        32,
+        -208
+      ],
+      "id": "6f690fec-04be-4326-83d5-4fe31aefec34",
+      "name": "Generate Meeting Report"
+    },
+    {
+      "parameters": {
+        "formFields": {
+          "values": [
+            {
+              "fieldType": "html",
+              "html": "{{ '<h2>Meeting Report — Pending Review</h2><pre style=\"white-space: pre-wrap; font-family: Arial; line-height: 1.6;\">' + $json.report.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;') + '</pre>' }}"
+            },
+            {
+              "fieldLabel": "reviewer_name",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "approval_decision",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Approved"
+                  },
+                  {
+                    "option": "Rejected"
+                  }
+                ]
+              },
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "reviewer_comments",
+              "fieldType": "textarea"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 2.6,
+      "position": [
+        256,
+        -208
+      ],
+      "id": "a5489ec0-1c71-45f4-aec3-735b8cd84485",
+      "name": "Human Review"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "1f58eb10-d97d-46b1-8449-a88425b69628",
+              "leftValue": "={{ $json.approval_decision }}",
+              "rightValue": "Approved",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        480,
+        -208
+      ],
+      "id": "0232c678-9031-4593-86a8-eab673472c52",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "jsCode": "const report = $('Generate Meeting Report').first().json;\nconst review = $input.first().json;\n\nreturn [\n  {\n    json: {\n      ...report,\n      approval_status: \"Approved\",\n      reviewer_name: review.reviewer_name,\n      reviewer_comments: review.reviewer_comments,\n      reviewed_at: review.submittedAt,\n\n      report: report.report.replace(\n        \"Pending Human Review\",\n        \"Approved\"\n      ) + `\n\n## Human Approval\n\nReviewed By: ${review.reviewer_name}\nDecision: Approved\nComments: ${review.reviewer_comments || \"None\"}\nReviewed At: ${review.submittedAt}\n`\n    }\n  }\n];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        704,
+        -304
+      ],
+      "id": "88ed2988-9a20-41fe-9015-44e247db1795",
+      "name": "Finalize Approved Report"
+    },
+    {
+      "parameters": {
+        "jsCode": "const report = $('Generate Meeting Report').first().json;\nconst review = $input.first().json;\n\nreturn [\n  {\n    json: {\n      ...report,\n      approval_status: \"Rejected\",\n      reviewer_name: review.reviewer_name,\n      reviewer_comments: review.reviewer_comments,\n      reviewed_at: review.submittedAt,\n      distribution_allowed: false,\n      requires_revision: true,\n\n      report: report.report.replace(\n        \"Pending Human Review\",\n        \"Rejected\"\n      ) + `\n\n## Human Review - Rejected\n\nReviewed By: ${review.reviewer_name}\nDecision: Rejected\nComments: ${review.reviewer_comments || \"None\"}\nReviewed At: ${review.submittedAt}\n\nThis report requires revision before distribution.\n`\n    }\n  }\n];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        704,
+        -112
+      ],
+      "id": "51583b87-db87-477f-aa1a-fea1424d5d9c",
+      "name": "Handle Rejected Report"
+    },
+    {
+      "parameters": {
+        "dataTableId": {
+          "__rl": true,
+          "value": "",
+          "mode": "list"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "project_name": "={{ $json.project_name }}",
+            "meeting_date": "={{ $json.meeting_date }}",
+            "submitted_by": "={{ $json.submitted_by }}",
+            "department": "={{ $json.department }}",
+            "executive_summary": "={{ $json.executive_summary }}",
+            "approval_status": "={{ $json.approval_status }}",
+            "reviewer_name": "={{ $json.reviewer_name }}",
+            "reviewer_comments": "={{ $json.reviewer_comments }}",
+            "reviewed_at": "={{ $json.reviewed_at }}",
+            "generated_at": "={{ $json.generated_at }}",
+            "total_budget_concerns": "={{ $json.total_budget_concerns }}",
+            "action_item_count": "={{ $json.action_item_count }}",
+            "risk_count": "={{ $json.risk_count }}",
+            "report": "={{ $json.report }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "project_name",
+              "displayName": "project_name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "meeting_date",
+              "displayName": "meeting_date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "submitted_by",
+              "displayName": "submitted_by",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "department",
+              "displayName": "department",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "executive_summary",
+              "displayName": "executive_summary",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "approval_status",
+              "displayName": "approval_status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "reviewer_name",
+              "displayName": "reviewer_name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "reviewer_comments",
+              "displayName": "reviewer_comments",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "reviewed_at",
+              "displayName": "reviewed_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "generated_at",
+              "displayName": "generated_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "total_budget_concerns",
+              "displayName": "total_budget_concerns",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "action_item_count",
+              "displayName": "action_item_count",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "risk_count",
+              "displayName": "risk_count",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "report",
+              "displayName": "report",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        928,
+        -240
+      ],
+      "id": "0723f206-ea79-44be-8a88-3f7b50e8d1d2",
+      "name": "Save Meeting Report"
+    },
+    {
+      "parameters": {
+        "operation": "completion",
+        "completionTitle": "Meeting Report Processed",
+        "completionMessage": "={{ $json.approval_status === 'Approved'\n? 'Your meeting report has been approved and successfully saved.'\n: 'Your meeting report has been rejected and saved for revision.' }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 2.6,
+      "position": [
+        1152,
+        -240
+      ],
+      "id": "a13eae55-6494-4cef-8478-2a6ffbf0564c",
+      "name": "Submission Confirmation"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Ollama Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Basic LLM Chain": {
+      "main": [
+        [
+          {
+            "node": "Generate Meeting Report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate Meeting Report": {
+      "main": [
+        [
+          {
+            "node": "Human Review",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Human Review": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Finalize Approved Report",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Handle Rejected Report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Finalize Approved Report": {
+      "main": [
+        [
+          {
+            "node": "Save Meeting Report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Handle Rejected Report": {
+      "main": [
+        [
+          {
+            "node": "Save Meeting Report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save Meeting Report": {
+      "main": [
+        [
+          {
+            "node": "Submission Confirmation",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "nodeGroups": [],
+  "tags": []
+}
