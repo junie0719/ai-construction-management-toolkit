@@ -5,6 +5,13 @@ An AI-powered workflow automation system designed to transform unstructured cons
 
 The application integrates automated information extraction, report generation, human-in-the-loop approval, and persistent report storage through n8n.
 
+## Live Application Demonstration
+
+AI-powered meeting documentation, automated report generation,
+and human-in-the-loop approval.
+
+![Meeting Assistant Demo](./01-meeting-assistant/meeting_assistant_demo.gif)
+
 ## Project Objectives
 
 - Reduce manual meeting documentation.
