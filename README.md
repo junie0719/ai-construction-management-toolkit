@@ -1,158 +1,228 @@
 
 # AI Construction Management Toolkit
 
-A collection of AI-powered applications designed to improve construction project management, document accessibility, procurement auditing, and operational efficiency.
+Three practical AI-powered applications for construction project management, intelligent document retrieval, and procurement auditing.
 
-The toolkit explores how local large language models, workflow automation, retrieval-augmented generation (RAG), and deterministic software engineering can address practical business challenges in the construction industry.
+Built using locally hosted language models, workflow automation, retrieval-augmented generation (RAG), and deterministic Python business logic.
 
-All applications use locally hosted AI models through Ollama, without requiring paid cloud-based LLM APIs.
+**Local AI | Workflow Automation | RAG | Financial Validation | Automated Testing**
 
 ---
 
+## Project Highlights
+
+| Achievement | Result |
+|---|---|
+| Applications developed | 3 independently runnable AI tools |
+| Financial discrepancy detected | **$5,197.50** |
+| Intentional billing discrepancies detected | **4/4** |
+| Automated unit tests | **11/11 passed** |
+| AI infrastructure | Locally hosted through Ollama |
+| Human oversight | Approval and verification workflows |
+| Cloud LLM API requirements | None |
+
 ## Project Overview
 
-| Project | Business Application | Core Technologies |
+| Project | Purpose | Technologies |
 |---|---|---|
-| [01 — AI Meeting Assistant](./01-meeting-assistant) | Meeting documentation and action item extraction | n8n, Ollama, JavaScript |
-| [02 — AI Document Assistant](./02-document-assistant) | Intelligent construction document retrieval | Python, LangChain, ChromaDB, Streamlit |
-| [03 — AI Invoice & Purchase Order Auditor](./03-invoice-auditor) | Procurement validation and financial discrepancy detection | Python, Pydantic, PyPDF, Streamlit, pytest |
+| [01 — AI Meeting Assistant](./01-meeting-assistant) | Automate meeting documentation and reporting | n8n, JavaScript, Ollama |
+| [02 — AI Document Assistant](./02-document-assistant) | Retrieve information from construction documents | Python, LangChain, ChromaDB |
+| [03 — AI Invoice Auditor](./03-invoice-auditor) | Detect procurement and billing discrepancies | Python, Pydantic, Streamlit, pytest |
 
 ---
 
 ## 01 — AI Meeting Assistant
 
-An automated workflow that transforms unstructured construction meeting notes into structured project management reports.
+### Automated Meeting Documentation
 
-![Meeting Assistant Workflow](./01-meeting-assistant/screenshots/01_workflow_overview.png)
+Transforms unstructured construction meeting notes into structured project management reports with action items, responsibilities, risks, and budget concerns.
 
-### Features
+[![Meeting Assistant Workflow](./01-meeting-assistant/screenshots/01_workflow_overview.png)](./01-meeting-assistant/screenshots/01_workflow_overview.png)
+
+*Click the image to view the complete workflow.*
+
+### Key Features
 
 - Automated meeting note processing
-- Executive summary generation
-- Action item and responsibility extraction
-- Project risk identification
-- Budget concern extraction
+- Structured executive summaries
+- Action item and deadline extraction
+- Project risk and budget concern identification
 - Human-in-the-loop approval workflow
 - Approved and rejected report handling
 - Persistent report storage using n8n Data Tables
 
 ### Workflow
 
-Meeting Notes → AI Structured Extraction → Report Generation → Human Review → Approval or Rejection → Report Storage
+```text
+Meeting Notes
+      ↓
+AI Structured Extraction
+      ↓
+Report Generation
+      ↓
+Human Review
+      ↓
+Approval / Rejection
+      ↓
+Report Storage
+```
 
 ### Business Value
 
-Reduces repetitive administrative work and helps project teams organize meeting outcomes, responsibilities, deadlines, and potential risks.
+Reduces repetitive administrative work and helps project managers organize meeting outcomes, responsibilities, and project risks while maintaining human oversight.
 
-The human review stage ensures that AI-generated information can be checked before being accepted into the reporting workflow.
+**Technology Stack:** n8n, Docker, JavaScript, Ollama, Qwen 2.5 7B
 
-**Technologies:** n8n, Docker, Ollama, Qwen 2.5 7B, JavaScript, JSON
-
-[View Project Documentation](./01-meeting-assistant)
+[Explore Meeting Assistant →](./01-meeting-assistant)
 
 ---
 
 ## 02 — AI Document Assistant
 
-A local retrieval-augmented generation application that allows users to ask natural language questions about construction project documents.
+### Intelligent Construction Document Retrieval
 
-![Document Assistant](./02-document-assistant/screenshots/02_document_retrieval.png)
+A local RAG application that enables construction professionals to ask natural language questions about project documentation and receive answers with source references.
 
-### Features
+[![Document Assistant](./02-document-assistant/screenshots/02_document_retrieval.png)](./02-document-assistant/screenshots/02_document_retrieval.png)
+
+*Click the image to view the application at full resolution.*
+
+### Key Features
 
 - PDF document upload and indexing
-- Semantic document search
+- Semantic search across multiple documents
 - Natural language question answering
 - Source document and page references
 - Persistent vector database
 - Duplicate document detection
-- Indexed document management
+- Document deletion and index management
 - Missing-information handling
-
-### Architecture
-
-PDF Documents → Text Extraction → Text Chunking → Embeddings → Vector Database → Semantic Retrieval → AI Response
 
 ### Demonstrated Use Cases
 
-- Retrieving original project budget information
-- Identifying updated construction schedules
-- Reviewing project progress
-- Searching construction meeting records
-- Handling questions when information is unavailable
+| Question Category | Demonstrated Result |
+|---|---|
+| Project budget | Retrieved the original $2.5 million budget |
+| Construction schedule | Identified updated steel delivery information |
+| Project progress | Retrieved foundation completion information |
+| Missing information | Reported when requested information was unavailable |
+
+### Architecture
+
+```text
+PDF Documents
+      ↓
+Text Extraction and Chunking
+      ↓
+Nomic Embeddings
+      ↓
+ChromaDB Vector Database
+      ↓
+Semantic Retrieval
+      ↓
+Local LLM Response
+      ↓
+Answer with Source References
+```
 
 ### Business Value
 
-Helps construction professionals retrieve relevant information from project documentation without manually searching through multiple PDF files.
+Reduces the time required to manually search project manuals, progress reports, change order registers, safety reports, and meeting records.
 
-Source references improve transparency and allow users to verify AI-generated responses against original documents.
+**Technology Stack:** Python, Streamlit, LangChain, ChromaDB, Ollama, Qwen 2.5 7B, Nomic Embed Text
 
-**Technologies:** Python, Streamlit, LangChain, ChromaDB, Ollama, Qwen 2.5 7B, Nomic Embed Text
-
-[View Project Documentation](./02-document-assistant)
+[Explore Document Assistant →](./02-document-assistant)
 
 ---
 
 ## 03 — AI Invoice & Purchase Order Auditor
 
-An AI-assisted procurement auditing application that compares supplier invoices against authorized purchase orders and identifies potential billing discrepancies.
+### Intelligent Procurement Validation
 
-![Invoice Auditor](./03-invoice-auditor/screenshots/02_discrepancy_detection.png)
+Compares supplier invoices against authorized purchase orders using AI-powered document extraction and deterministic Python financial validation.
 
-### Features
+[![Invoice Auditor Dashboard](./03-invoice-auditor/screenshots/02_discrepancy_detection.png)](./03-invoice-auditor/screenshots/02_discrepancy_detection.png)
+
+*Click the image to view the financial comparison dashboard.*
+
+### Demonstrated Audit Results
+
+| Financial Metric | Amount |
+|---|---:|
+| Authorized purchase order | $26,250.00 |
+| Incorrect supplier invoice | $31,447.50 |
+| Subtotal discrepancy | $4,950.00 |
+| Additional tax | $247.50 |
+| **Total detected discrepancy** | **$5,197.50** |
+
+### Detected Billing Discrepancies
+
+| Issue | Excess Charge |
+|---|---:|
+| Incorrect steel beam pricing | $1,200.00 |
+| Excess rebar quantity | $1,000.00 |
+| Duplicate delivery charge | $2,000.00 |
+| Unauthorized handling fee | $750.00 |
+
+All four intentional billing discrepancies were successfully detected.
+
+### Key Features
 
 - Purchase order and invoice PDF upload
 - AI-powered structured document extraction
 - Pydantic schema validation
 - Deterministic financial calculations
-- Unit price discrepancy detection
-- Quantity discrepancy detection
+- Unit price and quantity validation
 - Potential duplicate charge detection
 - Unauthorized item detection
 - Tax and total validation
 - Missing-information warnings
-- AI-generated audit summaries
+- AI-generated executive summaries
 - Downloadable audit reports and JSON results
-- Automated unit testing
 
 ### Architecture
 
-PDF Documents → AI Structured Extraction → Schema Validation → Python Audit Engine → Audit Dashboard → AI Summary → Human Review
+```text
+Purchase Order + Invoice
+           ↓
+     PDF Extraction
+           ↓
+   AI Structured JSON
+           ↓
+   Pydantic Validation
+           ↓
+    Python Audit Engine
+           ↓
+    Financial Dashboard
+           ↓
+      AI Audit Summary
+           ↓
+       Human Review
+```
 
-### Demonstrated Results
+### Automated Testing
 
-| Metric | Result |
-|---|---:|
-| Authorized purchase order total | $26,250.00 |
-| Incorrect invoice total | $31,447.50 |
-| Detected subtotal discrepancy | $4,950.00 |
-| Additional tax | $247.50 |
-| Total detected financial discrepancy | $5,197.50 |
-| Intentional billing discrepancies detected | 4/4 |
-| Correct invoice financial difference | $0.00 |
-| Automated unit tests passed | 11/11 |
+**11 out of 11 automated unit tests passed.**
 
-The application successfully identified incorrect steel beam pricing, excess rebar quantities, a duplicate delivery charge, and an unauthorized handling fee.
+[![Automated Unit Tests](./03-invoice-auditor/screenshots/06_unit_tests.png)](./03-invoice-auditor/screenshots/06_unit_tests.png)
 
-The financially matching invoice still required manual review because supplier information and the purchase order reference were unavailable in the extracted data.
+The tests validate financial calculations, pricing discrepancies, quantity discrepancies, duplicate charges, unauthorized items, tax calculations, document references, and missing-information handling.
 
-![Automated Unit Tests](./03-invoice-auditor/screenshots/06_unit_tests.png)
+A financially matching invoice was also tested successfully, producing a $0.00 financial difference. Manual review remained necessary because supplier information and the purchase order reference were unavailable in the extracted data.
 
 ### Business Value
 
 Supports procurement and accounting teams by identifying potential billing discrepancies before payment approval.
 
-Unlike an LLM-only approach, financial calculations and comparison logic are handled by deterministic Python code using the Decimal module.
+Financial calculations are performed using Python's Decimal module rather than relying on language model arithmetic.
 
-**Technologies:** Python, Streamlit, PyPDF, Pydantic, Ollama, Qwen 2.5 7B, pytest
+**Technology Stack:** Python, Streamlit, PyPDF, Pydantic, Ollama, Qwen 2.5 7B, pytest
 
-[View Project Documentation](./03-invoice-auditor)
+[Explore Invoice Auditor →](./03-invoice-auditor)
 
 ---
 
 ## Toolkit Architecture
-
-The three applications address complementary construction management workflows.
 
 ```mermaid
 flowchart TD
@@ -166,122 +236,116 @@ flowchart TD
     C --> F[AI Document Assistant]
     D --> G[AI Invoice Auditor]
 
-    E --> H[Structured Reports and Action Items]
-    F --> I[Document Answers and Source References]
-    G --> J[Financial Validation and Audit Findings]
+    E --> H[Structured Reports]
+    F --> I[Source Referenced Answers]
+    G --> J[Financial Audit Findings]
 
     H --> K[Human Review and Decision Support]
     I --> K
     J --> K
 ```
 
-The applications are independently runnable prototypes. The diagram represents their complementary business roles rather than a fully integrated production system.
+The three applications address complementary construction management workflows and operate independently.
+
+---
+
+## Engineering Approach
+
+### Local AI Infrastructure
+
+All applications use locally hosted AI models through Ollama, avoiding paid cloud-based LLM APIs and reducing the need to transmit potentially sensitive documents to external AI services.
+
+### Human-in-the-Loop Design
+
+AI-generated information is intended to support professional decision-making rather than replace human judgment.
+
+The Meeting Assistant includes an explicit approval workflow, while the Document Assistant and Invoice Auditor provide information for manual verification.
+
+### Hybrid AI and Deterministic Logic
+
+During development, limitations in language model arithmetic and information extraction were identified.
+
+The Invoice Auditor addresses these limitations by separating responsibilities:
+
+- **AI:** Extracts structured information and generates explanations.
+- **Pydantic:** Validates the extracted data structure.
+- **Python:** Performs financial calculations and business rule validation.
+- **Human reviewer:** Verifies extracted information and makes final decisions.
+
+This architecture improves the reliability and testability of financial validation.
+
+### Transparency and Reproducibility
+
+Sample documents, source references, structured JSON outputs, screenshots, automated tests, and setup instructions are included to support verification and reproducibility.
 
 ---
 
 ## Technical Skills Demonstrated
 
-### Artificial Intelligence
-
-- Local large language model integration
-- Prompt engineering
-- Structured AI output
-- Retrieval-augmented generation
-- Semantic search and embeddings
-- AI-assisted information extraction
-- AI-generated business reporting
-
-### Software Engineering
-
-- Python application development
-- JavaScript programming
-- Modular software architecture
-- REST API integration
-- Schema and input validation
-- Exception handling
-- Deterministic business logic
-- Financial precision using Decimal
-- Automated unit testing
-
-### Automation and Data Management
-
-- n8n workflow automation
-- Human-in-the-loop approval workflows
-- Docker-based development
-- Persistent data storage
-- Vector database management
-- PDF processing
-- Structured JSON data processing
-
-### User Interface Development
-
-- Interactive Streamlit applications
-- Document upload interfaces
-- Financial comparison dashboards
-- Audit findings visualization
-- Report generation and export
-
----
-
-## Engineering Decisions
-
-### 1. Local AI Processing
-
-The toolkit uses Ollama to run AI models locally, reducing reliance on external AI services and avoiding paid LLM API requirements.
-
-Local processing is particularly relevant when working with potentially sensitive construction, financial, and contractual information.
-
-### 2. Human-in-the-Loop Verification
-
-AI-generated information is treated as decision support rather than an authoritative replacement for professional judgment.
-
-The Meeting Assistant includes an explicit approval workflow, while the Document Assistant and Invoice Auditor provide information for human verification.
-
-### 3. Separation of AI and Deterministic Logic
-
-During development, limitations in language model arithmetic and information extraction were identified.
-
-The Invoice Auditor addresses these limitations through a hybrid architecture:
-
-- AI extracts structured information from documents.
-- Pydantic validates the extracted data structure.
-- Python performs financial calculations and comparisons.
-- AI summarizes the audit engine's findings.
-- Human reviewers verify the original documents and results.
-
-This separation improves the reliability and testability of financial validation.
-
-### 4. Transparency and Reproducibility
-
-The applications provide source references, structured outputs, audit findings, sample documents, screenshots, and project documentation to support verification and reproducibility.
+| Category | Skills |
+|---|---|
+| Artificial Intelligence | Local LLM integration, prompt engineering, structured extraction, RAG |
+| Software Engineering | Python, JavaScript, modular architecture, exception handling |
+| Automation | n8n, workflow design, human approval processes |
+| Data Management | ChromaDB, embeddings, persistent storage, JSON processing |
+| API Integration | REST APIs, Ollama API |
+| Document Processing | PDF extraction, semantic retrieval, schema validation |
+| Business Logic | Financial calculations, discrepancy detection, validation rules |
+| Testing | pytest, automated unit testing, manual scenario testing |
+| Application Development | Streamlit, interactive dashboards, report export |
+| Development Tools | Docker, Git, GitHub |
 
 ---
 
 ## Technology Stack
 
-| Technology | Purpose |
+| Technology | Application |
 |---|---|
 | Python | Application development and business logic |
-| JavaScript | Workflow processing and report generation |
+| JavaScript | Workflow processing |
 | n8n | Workflow automation |
 | Docker | Local workflow hosting |
-| Ollama | Local AI model execution |
+| Ollama | Local AI infrastructure |
 | Qwen 2.5 7B | Language model |
 | Nomic Embed Text | Document embeddings |
-| LangChain | RAG application components |
-| ChromaDB | Vector storage and retrieval |
-| Streamlit | Interactive application interfaces |
+| LangChain | RAG implementation |
+| ChromaDB | Vector database |
+| Streamlit | Interactive user interfaces |
 | PyPDF | PDF text extraction |
 | Pydantic | Structured data validation |
 | pytest | Automated software testing |
-| Git and GitHub | Version control and documentation |
 
+---
 
+## Getting Started
+
+### Prerequisites
+
+- Python 3.10 or newer
+- Ollama
+- Docker and n8n for the Meeting Assistant
+- Git
+
+### Clone the Repository
+
+```bash
+git clone https://github.com/junie0719/ai-construction-management-toolkit.git
+
+cd ai-construction-management-toolkit
+```
+
+### Download the Local AI Models
+
+```bash
+ollama pull qwen2.5:7b
+ollama pull nomic-embed-text
 ```
 
 The embedding model is required for the Document Assistant.
 
-Each project contains its own setup instructions, dependencies, sample inputs, and demonstration screenshots.
+### Individual Project Setup
+
+Each project contains its own installation instructions, implementation files, sample inputs, and demonstration screenshots.
 
 - [Meeting Assistant Setup](./01-meeting-assistant)
 - [Document Assistant Setup](./02-document-assistant)
@@ -326,33 +390,31 @@ ai-construction-management-toolkit/
 
 ## Testing and Evaluation
 
-The toolkit was evaluated using fictional construction project records, meeting notes, purchase orders, and supplier invoices.
+The applications were evaluated using fictional construction project records, meeting notes, purchase orders, and supplier invoices.
 
-Testing included:
+| Test Scenario | Demonstrated Result |
+|---|---|
+| Meeting report generation | Successful execution |
+| Human approval workflow | Successful execution |
+| Report storage | Successful execution |
+| Document retrieval | Relevant information retrieved |
+| Missing document information | Missing-information response demonstrated |
+| Invoice discrepancy detection | All four intentional discrepancies detected |
+| Financial calculation accuracy | $5,197.50 discrepancy correctly calculated |
+| Financially matching invoice | $0.00 financial difference |
+| Automated audit engine tests | 11/11 passed |
 
-- Meeting report generation and approval workflow execution
-- Construction document retrieval and source referencing
-- Missing-information handling
-- Schedule and progress information retrieval
-- Invoice financial discrepancy detection
-- Duplicate charge detection
-- Tax and total validation
-- Automated unit testing of procurement audit logic
-
-The Invoice Auditor passed all 11 automated unit tests.
-
-These tests validate the deterministic audit engine independently of the language model. AI extraction and generated responses remain subject to manual verification.
+Automated unit tests validate the deterministic audit engine independently of AI extraction accuracy.
 
 ---
 
 
 
-## About This Project
+## About
 
-This toolkit was developed as an independent software engineering and applied AI portfolio project.
+Developed as an independent software engineering and applied AI portfolio project to explore practical business applications of artificial intelligence in the construction industry.
 
-The objective was to explore practical applications of artificial intelligence in construction management while emphasizing workflow automation, software reliability, information transparency, and human oversight.
+The project emphasizes local AI infrastructure, workflow automation, software reliability, information transparency, and human oversight.
 
 All demonstration documents and project records are fictional and intended for development and testing purposes.
-
 
