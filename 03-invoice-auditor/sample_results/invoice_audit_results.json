@@ -1,0 +1,62 @@
+{
+    "purchase_order_number": "PO-2026-014",
+    "invoice_number": "INV-2026-089",
+    "po_total": "26250.00",
+    "invoice_total": "26250.00",
+    "total_difference": "0.00",
+    "subtotal_difference": "0.00",
+    "tax_difference": "0.00",
+    "issue_count": 2,
+    "high_risk_count": 0,
+    "status": "Review Required",
+    "findings": [
+        {
+            "category": "Document reference",
+            "severity": "Medium",
+            "description": "Invoice purchase order reference is missing."
+        },
+        {
+            "category": "Supplier",
+            "severity": "Medium",
+            "description": "Supplier information requires manual verification."
+        }
+    ],
+    "comparisons": [
+        {
+            "item": "Concrete",
+            "po_quantity": "100",
+            "invoice_quantity": "100",
+            "po_amount": "10000.00",
+            "invoice_amount": "10000.00",
+            "difference": "0.00",
+            "status": "Match"
+        },
+        {
+            "item": "Steel beams",
+            "po_quantity": "20",
+            "invoice_quantity": "20",
+            "po_amount": "8000.00",
+            "invoice_amount": "8000.00",
+            "difference": "0.00",
+            "status": "Match"
+        },
+        {
+            "item": "Rebar",
+            "po_quantity": "100",
+            "invoice_quantity": "100",
+            "po_amount": "5000.00",
+            "invoice_amount": "5000.00",
+            "difference": "0.00",
+            "status": "Match"
+        },
+        {
+            "item": "Delivery",
+            "po_quantity": "1",
+            "invoice_quantity": "1",
+            "po_amount": "2000.00",
+            "invoice_amount": "2000.00",
+            "difference": "0.00",
+            "status": "Match"
+        }
+    ]
+}
