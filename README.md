@@ -24,7 +24,7 @@ Built using locally hosted language models, workflow automation, retrieval-augme
 
 Transforms unstructured construction meeting notes into structured project management reports with action items, responsibilities, risks, and budget concerns.
 
-[![Meeting Assistant Workflow](./01-meeting-assistant/screenshots/01_workflow_overview.png)](./01-meeting-assistant/screenshots/01_workflow_overview.png)
+![Meeting Assistant Demo](./01-meeting-assistant/meeting_assistant_demo.gif)
 
 *Click the image to view the complete workflow.*
 
