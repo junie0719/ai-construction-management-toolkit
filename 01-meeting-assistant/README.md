@@ -10,7 +10,7 @@ The application integrates automated information extraction, report generation, 
 AI-powered meeting documentation, automated report generation,
 and human-in-the-loop approval.
 
-![Meeting Assistant Demo](./01-meeting-assistant/meeting_assistant_demo.gif)
+![Meeting Assistant Demo](./meeting_assistant_demo.gif)
 
 ## Project Objectives
 
