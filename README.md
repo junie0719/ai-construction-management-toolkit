@@ -8,19 +8,6 @@ Built using locally hosted language models, workflow automation, retrieval-augme
 **Local AI | Workflow Automation | RAG | Financial Validation | Automated Testing**
 
 ---
-
-## Project Highlights
-
-| Achievement | Result |
-|---|---|
-| Applications developed | 3 independently runnable AI tools |
-| Financial discrepancy detected | **$5,197.50** |
-| Intentional billing discrepancies detected | **4/4** |
-| Automated unit tests | **11/11 passed** |
-| AI infrastructure | Locally hosted through Ollama |
-| Human oversight | Approval and verification workflows |
-| Cloud LLM API requirements | None |
-
 ## Project Overview
 
 | Project | Purpose | Technologies |
