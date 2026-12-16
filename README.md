@@ -127,6 +127,7 @@ Reduces the time required to manually search project manuals, progress reports, 
 ### Intelligent Procurement Validation
 
 Compares supplier invoices against authorized purchase orders using AI-powered document extraction and deterministic Python financial validation.
+![Invoice Auditor Demo](./03-invoice-auditor/invoice_auditor_demo.gif)
 
 [![Invoice Auditor Dashboard](./03-invoice-auditor/screenshots/02_discrepancy_detection.png)](./03-invoice-auditor/screenshots/02_discrepancy_detection.png)
 
