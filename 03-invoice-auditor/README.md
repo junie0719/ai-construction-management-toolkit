@@ -146,6 +146,29 @@ Tests cover matching invoices, incorrect prices, excess quantities, duplicate ch
 ### AI executive summary
 ![AI summary](screenshots/04_ai_summary.png)
 
+
+## Sample Audit Results
+
+The application supports exporting audit results in both human-readable text and structured JSON formats.
+
+The following sample outputs demonstrate the application's reporting capabilities using fictional construction procurement documents.
+
+| File | Description |
+|---|---|
+| [Invoice Audit Report](./sample_results/invoice_audit_report.txt) | Human-readable audit report containing financial comparisons, detected discrepancies, and audit findings. |
+| [Invoice Audit Results (JSON)](./sample_results/invoice_audit_results.json) | Structured audit results suitable for further processing, system integration, and automated reporting. |
+
+### Business Applications
+
+- Procurement and accounting review
+- Financial discrepancy reporting
+- Audit record management
+- Integration with existing business systems
+- Human verification before payment approval
+
+These sample outputs allow users to inspect the application's generated results without installing or running the software.
+
+
 ## Engineering Decisions
 
 - Separate AI extraction from financial calculations to reduce reliance on language-model arithmetic.
