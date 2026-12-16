@@ -129,7 +129,7 @@ Reduces the time required to manually search project manuals, progress reports, 
 Compares supplier invoices against authorized purchase orders using AI-powered document extraction and deterministic Python financial validation.
 ![Invoice Auditor Demo](./03-invoice-auditor/invoice_auditor_demo.gif)
 
-[![Invoice Auditor Dashboard](./03-invoice-auditor/screenshots/02_discrepancy_detection.png)](./03-invoice-auditor/screenshots/02_discrepancy_detection.png)
+[![Invoice Auditor Dashboard](./03-invoice-auditor/screenshots/01_dashboard.png)](./03-invoice-auditor/screenshots/01_dashboard.png)
 
 *Click the image to view the financial comparison dashboard.*
 
