@@ -8,6 +8,7 @@ Built using locally hosted language models, workflow automation, retrieval-augme
 **Local AI | Workflow Automation | RAG | Financial Validation | Automated Testing**
 
 ---
+
 ## Project Overview
 
 | Project | Purpose | Technologies |
@@ -15,8 +16,10 @@ Built using locally hosted language models, workflow automation, retrieval-augme
 | [01 — AI Meeting Assistant](./01-meeting-assistant) | Automate meeting documentation and reporting | n8n, JavaScript, Ollama |
 | [02 — AI Document Assistant](./02-document-assistant) | Retrieve information from construction documents | Python, LangChain, ChromaDB |
 | [03 — AI Invoice Auditor](./03-invoice-auditor) | Detect procurement and billing discrepancies | Python, Pydantic, Streamlit, pytest |
+| [04 — Industrial Energy Intelligence](https://github.com/junie0719/industrial-energy-intelligence) | Agentic AI analytics, operational performance monitoring, and anomaly detection | Python, LangGraph, PostgreSQL, Power BI, FastAPI |
 
 ---
+
 
 ## 01 — AI Meeting Assistant
 
@@ -261,6 +264,34 @@ The Invoice Auditor addresses these limitations by separating responsibilities:
 - **Human reviewer:** Verifies extracted information and makes final decisions.
 
 This architecture improves the reliability and testability of financial validation.
+
+
+## 04 — Industrial Energy Intelligence
+
+### Agentic AI for Operational Analytics
+
+An AI-powered analytics platform that transforms industrial energy data into actionable insights through natural language investigations, machine learning, and autonomous analytical tool selection.
+
+### Key Features
+
+- LangGraph AI agent with 10 analytical tools
+- PostgreSQL integration with secure read-only access
+- Machine learning-based anomaly detection
+- Deterministic operational performance calculations
+- Conversational AI with supporting analytical evidence
+- Interactive Power BI and Streamlit dashboards
+- FastAPI REST API integration
+
+### Business Value
+
+Supports operational decision-making, resource utilization, cost monitoring, and continuous improvement through evidence-based AI analysis.
+
+**Technology Stack:** Python, LangGraph, PostgreSQL, scikit-learn, Ollama, Qwen3 8B, Power BI, Streamlit, FastAPI
+
+[Explore Industrial Energy Intelligence →](./04-industrial-energy-intelligence)
+
+---
+
 
 ### Transparency and Reproducibility
 
