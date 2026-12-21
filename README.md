@@ -266,11 +266,22 @@ The Invoice Auditor addresses these limitations by separating responsibilities:
 This architecture improves the reliability and testability of financial validation.
 
 
+
 ## 04 — Industrial Energy Intelligence
 
 ### Agentic AI for Operational Analytics
 
 An AI-powered analytics platform that transforms industrial energy data into actionable insights through natural language investigations, machine learning, and autonomous analytical tool selection.
+
+#### AI-Powered Analytics Platform
+
+[![Industrial Energy Intelligence Dashboard](./04-industrial-energy-intelligence/screenshots/02_streamlit_dashboard.png)](./04-industrial-energy-intelligence/screenshots/02_streamlit_dashboard.png)
+
+#### Microsoft Power BI Dashboard
+
+[![Power BI Dashboard](./04-industrial-energy-intelligence/screenshots/01_powerbi_dashboard.png)](./04-industrial-energy-intelligence/screenshots/01_powerbi_dashboard.png)
+
+*Click the images to view the dashboards at full resolution.*
 
 ### Key Features
 
@@ -289,6 +300,9 @@ Supports operational decision-making, resource utilization, cost monitoring, and
 **Technology Stack:** Python, LangGraph, PostgreSQL, scikit-learn, Ollama, Qwen3 8B, Power BI, Streamlit, FastAPI
 
 [Explore Industrial Energy Intelligence →](./04-industrial-energy-intelligence)
+
+---
+
 
 ---
 
@@ -336,76 +350,7 @@ Sample documents, source references, structured JSON outputs, screenshots, autom
 
 ---
 
-## Getting Started
 
-### Prerequisites
-
-- Python 3.10 or newer
-- Ollama
-- Docker and n8n for the Meeting Assistant
-- Git
-
-### Clone the Repository
-
-```bash
-git clone https://github.com/junie0719/ai-construction-management-toolkit.git
-
-cd ai-construction-management-toolkit
-```
-
-### Download the Local AI Models
-
-```bash
-ollama pull qwen2.5:7b
-ollama pull nomic-embed-text
-```
-
-The embedding model is required for the Document Assistant.
-
-### Individual Project Setup
-
-Each project contains its own installation instructions, implementation files, sample inputs, and demonstration screenshots.
-
-- [Meeting Assistant Setup](./01-meeting-assistant)
-- [Document Assistant Setup](./02-document-assistant)
-- [Invoice Auditor Setup](./03-invoice-auditor)
-
----
-
-## Repository Structure
-
-```text
-ai-construction-management-toolkit/
-│
-├── 01-meeting-assistant/
-│   ├── Workflow configuration
-│   ├── Sample meeting notes
-│   ├── Screenshots
-│   └── README.md
-│
-├── 02-document-assistant/
-│   ├── Python application
-│   ├── RAG implementation
-│   ├── Sample construction documents
-│   ├── Screenshots
-│   └── README.md
-│
-├── 03-invoice-auditor/
-│   ├── app.py
-│   ├── extractor.py
-│   ├── audit_engine.py
-│   ├── requirements.txt
-│   ├── sample_documents/
-│   ├── tests/
-│   ├── screenshots/
-│   └── README.md
-│
-├── .gitignore
-├── LICENSE
-└── README.md
-```
-
----
 
 ## Testing and Evaluation
 
