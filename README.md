@@ -7,7 +7,7 @@ Built using locally hosted language models, workflow automation, retrieval-augme
 
 **Local AI | Workflow Automation | RAG | Financial Validation | Automated Testing**
 
-
+---
 ## Project Overview
 
 | Project | Purpose | Technologies |
@@ -15,54 +15,6 @@ Built using locally hosted language models, workflow automation, retrieval-augme
 | [01 — AI Meeting Assistant](./01-meeting-assistant) | Automate meeting documentation and reporting | n8n, JavaScript, Ollama |
 | [02 — AI Document Assistant](./02-document-assistant) | Retrieve information from construction documents | Python, LangChain, ChromaDB |
 | [03 — AI Invoice Auditor](./03-invoice-auditor) | Detect procurement and billing discrepancies | Python, Pydantic, Streamlit, pytest |
-| [04 — Industrial Energy Intelligence](https://github.com/junie0719/industrial-energy-intelligence) | Agentic AI analytics, operational performance monitoring, and anomaly detection | Python, LangGraph, PostgreSQL, Power BI, FastAPI |
-
----
-
-
-## Related Enterprise AI Project — Industrial Energy Intelligence
-
-### Agentic AI for Operational Analytics and Continuous Improvement
-
-An independent AI-powered analytics platform that combines historical industrial energy data, machine learning, and autonomous analytical tool selection to support evidence-based operational decision-making.
-
-### Key Features
-
-- Local LLM deployment using Ollama and Qwen3 8B
-- LangGraph agent orchestration with 10 analytical tools
-- PostgreSQL integration with read-only database permissions
-- Deterministic SQL calculations for operational performance metrics
-- Isolation Forest-based anomaly detection
-- Natural language investigations with conversational follow-up questions
-- Interactive Power BI and Streamlit dashboards
-- Analytical evidence and downloadable investigation reports
-- FastAPI REST API integration
-
-### Architecture
-
-```text
-Historical Industrial Energy Data
-           ↓
-Python Data Processing
-           ↓
-PostgreSQL Database
-           ↓
-LangGraph AI Agent + Analytical Tools
-           ↓
-Evidence-Based Analysis and Recommendations
-           ↓
-Streamlit / FastAPI / Human Review
-```
-
-Power BI connects to PostgreSQL independently for operational reporting and visualization.
-
-### Business Value
-
-Demonstrates an approach to integrating AI with enterprise operational data, with transferable applications in construction project performance reporting, resource utilization, cost monitoring, and continuous improvement.
-
-**Technology Stack:** Python, PostgreSQL, SQLAlchemy, Pandas, scikit-learn, LangGraph, LangChain, Ollama, Qwen3 8B, Power BI, Streamlit, FastAPI, Plotly
-
-[Explore Industrial Energy Intelligence →](https://github.com/junie0719/industrial-energy-intelligence)
 
 ---
 
@@ -453,4 +405,3 @@ Developed as an independent software engineering and applied AI portfolio projec
 The project emphasizes local AI infrastructure, workflow automation, software reliability, information transparency, and human oversight.
 
 All demonstration documents and project records are fictional and intended for development and testing purposes.
-
