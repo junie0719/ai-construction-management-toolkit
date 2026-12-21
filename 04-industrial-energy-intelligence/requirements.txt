@@ -1,0 +1,17 @@
+
+pandas
+numpy
+matplotlib
+scikit-learn
+sqlalchemy
+psycopg2-binary
+python-dotenv
+langchain
+langchain-core
+langgraph
+langchain-ollama
+pydantic
+streamlit
+plotly
+fastapi
+uvicorn
