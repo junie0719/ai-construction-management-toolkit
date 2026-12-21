@@ -229,3 +229,7 @@ __pycache__/
 vector_db/
 documents/
 .streamlit/secrets.toml
+.env
+.venv/
+__pycache__/
+*.pyc
