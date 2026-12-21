@@ -1,7 +1,7 @@
 
 # AI Construction Management Toolkit
 
-Three practical AI-powered applications for construction project management, intelligent document retrieval, and procurement auditing.
+four practical AI-powered applications for construction project management, intelligent document retrieval, and procurement auditing.
 
 Built using locally hosted language models, workflow automation, retrieval-augmented generation (RAG), and deterministic Python business logic.
 
